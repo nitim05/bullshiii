@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERTIGO® — gravity is a suggestion</title>
+<meta name="description" content="An anti-gravity playground. 9,000 particles, 0 libraries, 1 canvas, ∞ vibes. Scroll like you mean it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🌀</text></svg>">
+</head>
+<body>
+
+<!-- ████ PRELOADER ████ -->
+<div id="pre" aria-hidden="true">
+  <div class="pre-panel pre-top"></div>
+  <div class="pre-panel pre-bot"></div>
+  <div class="pre-core">
+    <div class="pre-num" id="preNum">0</div>
+    <div class="pre-label">CALIBRATING GRAVITY</div>
+  </div>
+</div>
+
+<!-- ████ WEBGL UNIVERSE ████ -->
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ████ CURSOR ████ -->
+<div id="cursorDot" aria-hidden="true"></div>
+<div id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+<!-- ████ NAV ████ -->
+<header id="nav">
+  <a class="logo" href="#top" data-cursor="WARP">VERTIGO<sup>®</sup></a>
+  <div class="nav-mid">ANTI-GRAVITY&nbsp;PLAYGROUND</div>
+  <div class="nav-right">
+    <span class="fps"><b id="fpsVal">60</b> FPS</span>
+    <span class="dot-live"></span>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ──────────── 00 · HERO ──────────── -->
+  <section class="sec hero" id="hero" data-hue="0.62">
+    <span class="floater" aria-hidden="true" data-depth="1.6" style="top:14%;left:8%"  data-spin="14">🪐</span>
+    <span class="floater" aria-hidden="true" data-depth="0.8" style="top:22%;right:10%" data-spin="-18">🛸</span>
+    <span class="floater" aria-hidden="true" data-depth="2.2" style="bottom:24%;left:14%" data-spin="10">🔮</span>
+    <span class="floater" aria-hidden="true" data-depth="1.1" style="bottom:18%;right:16%" data-spin="-9">🫧</span>
+    <span class="floater" aria-hidden="true" data-depth="2.8" style="top:46%;left:46%" data-spin="22">⚡</span>
+
+    <div class="hero-kicker reveal" data-split data-d="900">WARNING · CONTAINS MOTION · LOTS OF IT</div>
+    <h1 class="hero-title">
+      <span class="line reveal" data-split data-d="350" data-skew>GRAVITY</span>
+      <span class="line reveal" data-split data-d="550" data-skew>IS&nbsp;A</span>
+      <span class="line line-serif reveal" data-split data-d="750" data-skew>suggestion</span>
+    </h1>
+    <p class="hero-sub reveal" data-split data-d="1100">An anti-gravity playground. Scroll like you mean it —<br>the universe back there is watching your scrollbar.</p>
+    <div class="scroll-cue reveal-fade" data-d="1400">
+      <span>SCROLL&nbsp;TO&nbsp;BREAK&nbsp;PHYSICS</span>
+      <span class="cue-arrow">↓</span>
+    </div>
+  </section>
+
+  <!-- ──────────── 01 · MANIFESTO ──────────── -->
+  <section class="sec manifesto" id="warp" data-hue="0.78">
+    <div class="idx">01 / WARP</div>
+    <h2 class="big" data-skew>
+      <span class="line reveal" data-split>MOTION&nbsp;IS&nbsp;NOT</span>
+      <span class="line reveal" data-split data-d="150">DECORATION.</span>
+      <span class="line line-serif reveal" data-split data-d="300">it's the plot.</span>
+    </h2>
+    <p class="body-copy reveal-fade">Every pixel back there is flying through a particle tunnel right now,
+    recalculated 60 times a second, just because you flicked your finger.
+    No libraries were consulted. No frameworks were harmed.
+    <em>Click anywhere</em> — the universe ripples.</p>
+  </section>
+
+  <!-- ──────────── MARQUEE ──────────── -->
+  <div class="marquee" data-dir="1" aria-hidden="true">
+    <div class="marquee-in"><span>MOTION ✦ CHAOS ✦ DELIGHT ✦ VELOCITY ✦ </span><span>MOTION ✦ CHAOS ✦ DELIGHT ✦ VELOCITY ✦ </span><span>MOTION ✦ CHAOS ✦ DELIGHT ✦ VELOCITY ✦ </span></div>
+  </div>
+  <div class="marquee marquee-out" data-dir="-1" aria-hidden="true">
+    <div class="marquee-in"><span>SCROLL HARDER ✺ GO FASTER ✺ NO BRAKES ✺ </span><span>SCROLL HARDER ✺ GO FASTER ✺ NO BRAKES ✺ </span><span>SCROLL HARDER ✺ GO FASTER ✺ NO BRAKES ✺ </span></div>
+  </div>
+
+  <!-- ──────────── 02 · HORIZONTAL LAB ──────────── -->
+  <section class="sec hsec" id="lab" data-hue="0.05">
+    <div class="hsticky">
+      <div class="hhead">
+        <div class="idx">02 / THE LAB</div>
+        <div class="hhint">KEEP SCROLLING&nbsp;→ IT GOES SIDEWAYS</div>
+      </div>
+      <div class="htrack" id="htrack">
+        <h2 class="hgiant" data-skew>EXPERI<br>MENTS</h2>
+
+        <article class="card" data-cursor="WOW">
+          <div class="card-no">01</div>
+          <h3>WARP<br>DRIVE</h3>
+          <p>9,000 particles obeying your scrollbar. They morph from galaxy to tunnel to cube to sphere — live, behind this card.</p>
+          <span class="tag">WEBGL · RAW</span>
+        </article>
+
+        <article class="card" data-cursor="WOW">
+          <div class="card-no">02</div>
+          <h3>LIQUID<br>TYPE</h3>
+          <p>Letters pour in from another dimension, one glyph at a time, rotated through 3D space like they owe someone money.</p>
+          <span class="tag">DOM · SPLIT</span>
+        </article>
+
+        <article class="card" data-cursor="BOOM">
+          <div class="card-no">03</div>
+          <h3>SHOCK<br>WAVE</h3>
+          <p>Click anywhere on this page. A ripple tears through the particle field. Physics? Approximately.</p>
+          <span class="tag">CLICK · RIPPLE</span>
+        </article>
+
+        <article class="card" data-cursor="WOW">
+          <div class="card-no">04</div>
+          <h3>INFINITE<br>SPIN</h3>
+          <p>A circle of text with zero chill, spinning faster the harder you scroll. It is judging your velocity.</p>
+          <span class="tag">SVG · ORBIT</span>
+        </article>
+
+        <article class="card" data-cursor="WOW">
+          <div class="card-no">05</div>
+          <h3>ANTI<br>GRAVITY</h3>
+          <p>Objects float because we asked nicely. Mouse parallax on six depth layers — the teapot school of web design.</p>
+          <span class="tag">PARALLAX · 6 LAYERS</span>
+        </article>
+
+        <article class="card card-last" data-cursor="HI">
+          <div class="card-no">06</div>
+          <h3>YOUR<br>CURSOR</h3>
+          <p>Congratulations — it's a character now. It has feelings, a trailing orbit, and opinions about what you hover.</p>
+          <span class="tag">POINTER · DRAMA</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ──────────── 03 · GRAVITY OFF ──────────── -->
+  <section class="sec gravity" id="float" data-hue="0.33">
+    <span class="floater" aria-hidden="true" data-depth="2.0" style="top:12%;left:12%" data-spin="12">🧿</span>
+    <span class="floater" aria-hidden="true" data-depth="1.2" style="top:30%;right:8%" data-spin="-14">👁</span>
+    <span class="floater" aria-hidden="true" data-depth="2.6" style="bottom:20%;left:20%" data-spin="20">🌀</span>
+    <span class="floater" aria-hidden="true" data-depth="0.9" style="bottom:30%;right:22%" data-spin="-8">🫖</span>
+
+    <div class="idx">03 / FLOAT</div>
+    <h2 class="big" data-skew>
+      <span class="line reveal" data-split>GRAVITY:</span>
+      <span class="line line-serif reveal" data-split data-d="200">off</span>
+    </h2>
+    <p class="body-copy reveal-fade">Everything on this page is held together by math and vibes.<br>Mostly vibes. Here are the numbers anyway:</p>
+    <div class="stats">
+      <div class="stat reveal-fade"><b class="stat-n" data-count="9000">0</b><span>PARTICLES</span></div>
+      <div class="stat reveal-fade"><b class="stat-n" data-count="0">0</b><span>LIBRARIES</span></div>
+      <div class="stat reveal-fade"><b class="stat-n" data-count="1">0</b><span>CANVAS</span></div>
+      <div class="stat reveal-fade"><b class="stat-n">∞</b><span>VIBES</span></div>
+    </div>
+  </section>
+
+  <!-- ──────────── 04 · SPIN ──────────── -->
+  <section class="sec spin" id="spin" data-hue="0.88">
+    <div class="idx">04 / SPIN</div>
+    <div class="ring-wrap">
+      <svg id="ring" viewBox="0 0 500 500" aria-hidden="true">
+        <defs><path id="ringPath" d="M250,250 m-190,0 a190,190 0 1,1 380,0 a190,190 0 1,1 -380,0"/></defs>
+        <text><textPath href="#ringPath">KEEP SCROLLING ✦ STAY DIZZY ✦ NO REFUNDS ✦ KEEP SCROLLING ✦ STAY DIZZY ✦ NO REFUNDS ✦</textPath></text>
+      </svg>
+      <h2 class="dizzy" data-skew><span class="line reveal" data-split>DIZZY</span><span class="line line-serif reveal" data-split data-d="150">yet?</span></h2>
+    </div>
+    <div class="velo reveal-fade">CURRENT CHAOS: <b id="veloVal">0</b> PX/S</div>
+  </section>
+
+  <!-- ──────────── 05 · END ──────────── -->
+  <section class="sec end" id="end" data-hue="0.55">
+    <div class="idx">05 / RESPAWN</div>
+    <button class="again" id="again" data-cursor="WARP" data-skew>
+      <span class="line reveal" data-split>AGAIN?</span>
+    </button>
+    <p class="body-copy reveal-fade">Back to the top — but make it <em>warp</em>.</p>
+    <footer>
+      <p>VERTIGO® — built with 0 frameworks, 1 canvas and ∞ vibes. <em>sånn, typ.</em></p>
+      <p class="fine">© 2026 · no particles were harmed · motion sickness sold separately</p>
+    </footer>
+  </section>
+
+</main>
+
+<noscript><div class="nojs">This playground runs on JavaScript. Without it, gravity stays ON.</div></noscript>
+<script src="js/main.js"></script>
+</body>
+</html>
